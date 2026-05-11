@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Tiny Explorers — A kid-safe search portal for ages 2–5.</title>
+  <meta name="description" content="A kid-safe search portal for ages 2–5.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:title" content="Tiny Explorers">
+  <meta property="og:description" content="A kid-safe search portal for ages 2–5.">
+  <meta property="og:image" content="assets/hero.svg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/hero.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600;1,800&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0: #fff8e7;
+      --bg1: #fffefb;
+      --bg2: #ffffff;
+      --ink0: #2b3a67;
+      --ink1: #4b577a;
+      --ink-mute: #8a90a1;
+      --line: #dfdcd4;
+      --line-strong: #bfbfc1;
+      --accent: #ff5e8a;
+      --accent-soft: #ffbac2;
+      --display: 'Fraunces', Georgia, serif;
+      --body: 'Nunito', system-ui, -apple-system, Segoe UI, sans-serif;
+      --mono: 'JetBrains Mono', Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg0);
+      color: var(--ink0);
+      font-family: var(--body);
+      font-size: clamp(15px, 0.5vw + 13px, 17px);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      padding: max(0px, env(safe-area-inset-top)) max(0px, env(safe-area-inset-right)) max(0px, env(safe-area-inset-bottom)) max(0px, env(safe-area-inset-left));
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11px; line-height: 1;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink-mute);
+      padding: 8px 14px;
+      border: 1px solid var(--accent-soft);
+      border-radius: 999px;
+    }
+    .kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg0) 80%, transparent);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    nav a { color: var(--ink1); text-decoration: none; font-size: 14px; }
+    nav a:hover { color: var(--ink0); }
+    nav .brand { font-family: var(--display); font-weight: 600; font-size: 18px; color: var(--ink0); letter-spacing: -0.01em; }
+    nav .links { display: flex; gap: 24px; }
+    @media (max-width: 640px) { nav .links { display: none; } }
+
+    section { padding: clamp(64px, 9vw, 120px) 0; }
+
+    .hero { padding-top: clamp(72px, 11vw, 140px); padding-bottom: clamp(80px, 12vw, 160px); position: relative; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 60%);
+      z-index: 0;
+    }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center; }
+    @media (min-width: 880px) { .hero-grid { grid-template-columns: 1.1fr 1fr; gap: 64px; } }
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(40px, 7vw, 76px); line-height: 1.02; letter-spacing: -0.025em;
+      font-weight: 600;
+      margin-top: 24px;
+      max-width: 16ch;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .sub { color: var(--ink1); margin-top: 24px; font-size: clamp(17px, 1vw + 14px, 21px); line-height: 1.5; max-width: 56ch; }
+    .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 48px; padding: 0 22px;
+      border-radius: 12px; font-weight: 500; font-size: 15px;
+      text-decoration: none; transition: transform .2s ease, background .2s ease;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg0); }
+    .btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, white); transform: translateY(-1px); }
+    .btn-secondary { background: transparent; color: var(--ink0); border: 1px solid var(--line-strong); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-visual {
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--bg1);
+      aspect-ratio: 4/3;
+    }
+    .hero-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .trust { padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .trust-row { display: flex; flex-wrap: wrap; align-items: center; gap: 32px; justify-content: space-between; }
+    .trust-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-mute); }
+    .trust-logos { display: flex; flex-wrap: wrap; gap: 28px; opacity: .7; font-family: var(--mono); font-size: 12px; color: var(--ink1); }
+
+    .features-head { display: grid; gap: 16px; max-width: 720px; margin-bottom: 56px; }
+    .features-head h2 {
+      font-family: var(--display); font-weight: 600;
+      font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; line-height: 1.1;
+    }
+    .features-head h2 .num {
+      display: inline-block; font-family: var(--mono); font-size: .55em; color: var(--accent);
+      margin-right: 12px; letter-spacing: 0; vertical-align: 0.25em;
+    }
+    .features-head p { color: var(--ink1); }
+
+    .features-grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+    @media (min-width: 720px) { .features-grid { grid-template-columns: repeat(3, 1fr); } }
+    .card {
+      padding: 28px; border-radius: 16px; background: var(--bg1);
+      border: 1px solid var(--line); transition: border-color .2s ease, transform .2s ease;
+    }
+    .card:hover { border-color: var(--accent-soft); transform: translateY(-2px); }
+    .card .label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-mute); }
+    .card h3 { font-family: var(--display); font-weight: 600; font-size: 22px; margin-top: 12px; letter-spacing: -0.01em; }
+    .card p { color: var(--ink1); margin-top: 10px; font-size: 15px; }
+    .card .icon { width: 36px; height: 36px; color: var(--accent); margin-bottom: 16px; }
+    .card .icon svg { width: 100%; height: 100%; }
+
+    .deepdive { background: var(--bg1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .deepdive-grid { display: grid; gap: 48px; grid-template-columns: 1fr; align-items: center; }
+    @media (min-width: 880px) { .deepdive-grid { grid-template-columns: 1fr 1fr; gap: 80px; } }
+    .deepdive h2 { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -0.02em; }
+    .deepdive p { color: var(--ink1); margin-top: 20px; }
+    .deepdive ul { margin-top: 24px; list-style: none; display: grid; gap: 14px; }
+    .deepdive li { padding-left: 28px; position: relative; color: var(--ink1); }
+    .deepdive li::before { content: ""; position: absolute; left: 0; top: 9px; width: 14px; height: 1px; background: var(--accent); }
+    .deepdive-visual { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 1/1; background: var(--bg2); }
+    .deepdive-visual img { width: 100%; height: 100%; object-fit: cover; }
+
+    .quote { text-align: center; max-width: 800px; margin: 0 auto; }
+    .quote blockquote { font-family: var(--display); font-size: clamp(24px, 3.4vw, 36px); line-height: 1.25; letter-spacing: -0.01em; color: var(--ink0); }
+    .quote blockquote em { color: var(--accent); font-style: normal; }
+    .quote cite { display: block; margin-top: 24px; font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); }
+
+    .cta-band { background: var(--accent); color: var(--bg0); border-radius: 24px; padding: clamp(48px, 8vw, 80px); text-align: center; }
+    .cta-band h2 { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; line-height: 1.1; }
+    .cta-band p { margin-top: 16px; opacity: .8; }
+    .cta-band .btn { background: var(--bg0); color: var(--ink0); margin-top: 28px; }
+    .cta-band .btn:hover { background: color-mix(in srgb, var(--bg0) 80%, var(--accent)); }
+
+    footer { border-top: 1px solid var(--line); padding: 48px 0; }
+    footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
+    footer .links a { color: var(--ink1); text-decoration: none; }
+    footer .links a:hover { color: var(--accent); }
+    footer .made { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .fade-up { opacity: 0; transform: translateY(20px); animation: fadeUp .8s ease-out forwards; }
+      .delay-1 { animation-delay: .1s; }
+      .delay-2 { animation-delay: .2s; }
+      .delay-3 { animation-delay: .3s; }
+      @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    }
+
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-mute); margin: 0 0 12px; }
+    section.composed { padding: clamp(64px, 8vw, 100px) 0; position: relative; }
+    section.composed h2 { font-family: var(--display); font-style: italic; font-weight: 600; font-size: clamp(28px, 4.2vw, 44px); letter-spacing: -0.015em; line-height: 1.05; }
+    section.composed h2 em { font-style: normal; color: var(--accent); }
+    section.composed h2 .num { display: inline-block; font-family: var(--mono); font-size: .42em; color: var(--accent); margin-right: 12px; letter-spacing: 0; vertical-align: 0.35em; font-style: normal; }
+    .topic { padding: 22px 22px 26px; border-radius: 16px; background: #fffefb; border: 1px solid var(--line); transition: transform .2s ease, border-color .2s ease; }
+    .topic:hover { transform: translateY(-2px); border-color: var(--accent-soft); }
+    .topic .topic-mark { color: var(--accent); font-size: 18px; line-height: 1; display: inline-block; margin-bottom: 12px; }
+    .topic h3 { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -0.01em; }
+    .topic p { color: var(--ink1); font-size: 14px; margin-top: 8px; line-height: 1.5; }
+    .grid-six { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (min-width: 720px) { .grid-six { grid-template-columns: repeat(3, 1fr); } }
+    table.spec { width: 100%; border-collapse: collapse; max-width: 760px; margin: 0 auto; }
+    table.spec td { padding: 18px 0; border-bottom: 1px dashed var(--line); font-size: 16px; }
+    table.spec tr:last-child td { border-bottom: none; }
+    table.spec td:first-child { color: var(--ink0); font-weight: 500; }
+    table.spec td:last-child { text-align: right; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .pill-block { background: rgba(255, 94, 138, 0.12); color: var(--accent); border: 1px solid var(--accent-soft); }
+    .pill-block::before { content: "✕"; font-family: var(--body); font-size: 13px; }
+    .pill-allow { background: rgba(43, 58, 103, 0.08); color: var(--ink0); border: 1px solid var(--line); }
+    .pill-allow::before { content: "✓"; font-family: var(--body); font-size: 13px; color: var(--accent); }
+    .stats { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; }
+    @media (min-width: 720px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    .stat { padding: 28px 24px; border-radius: 16px; background: #fffefb; border: 1px solid var(--line); }
+    .stat-value { font-family: var(--display); font-style: italic; font-size: clamp(38px, 5vw, 56px); color: var(--ink0); line-height: 1; letter-spacing: -0.02em; }
+    .stat-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; color: var(--ink-mute); margin-top: 12px; text-transform: uppercase; }
+    .manifesto-body { font-family: var(--display); font-size: clamp(20px, 2.2vw, 26px); line-height: 1.45; max-width: 32ch; color: var(--ink0); font-style: italic; }
+    .manifesto-body em { font-style: normal; color: var(--accent); font-weight: 600; }
+    .composed-narrative-quote p { color: var(--ink1); margin-top: 16px; max-width: 50ch; }
+    .deepdive-grid p:first-of-type::first-letter { font-family: var(--display); font-size: 3em; float: left; line-height: .9; padding: 6px 10px 0 0; color: var(--accent); font-style: italic; font-weight: 600; }
+    .quote blockquote em { color: var(--accent); font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; display: block; margin-top: 20px; }
+    /* Subtle pastoral background pattern */
+    body { background-image: radial-gradient(circle at 12% 18%, rgba(255, 94, 138, 0.06) 0, transparent 14%), radial-gradient(circle at 88% 8%, rgba(255, 215, 107, 0.12) 0, transparent 16%), radial-gradient(circle at 80% 90%, rgba(43, 58, 103, 0.04) 0, transparent 18%); }
+    /* Dashed garden-fence divider above each composed section */
+    section.composed::before { content: ""; display: block; width: 60px; height: 2px; background-image: linear-gradient(90deg, var(--accent) 50%, transparent 50%); background-size: 12px 2px; margin: 0 auto clamp(36px, 5vw, 56px); position: relative; top: 0; }
+    .hero h1 { font-family: var(--display); font-style: italic; font-weight: 800; }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-visual { background: linear-gradient(160deg, #ffffff 0%, #fff8e7 100%); aspect-ratio: 4/3; }
+    .features-head h2 .num { font-style: normal; }
+    /* CTA band override for warm cream */
+    .cta-band { background: linear-gradient(135deg, var(--accent) 0%, #ff8aaa 100%); }
+    .cta-band .btn { background: #ffffff; color: var(--accent); font-weight: 600; }
+    .cta-band .btn:hover { background: var(--bg0); }
+    /* Owl mascot watermark next to footer brand */
+    footer { background: #ffffff; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap row">
+    <a href="#" class="brand">Tiny Explorers</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#deepdive">How it works</a>
+      <a href="#cta">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker fade-up"><span class="dot"></span>AGES 2–5 · SAFE BY DESIGN</span>
+      <h1 class="fade-up delay-1">a tiny web, <em>just their size</em>.</h1>
+      <p class="sub fade-up delay-2">A search engine made only for toddlers and pre-schoolers. We block adult content at the search layer, hand-curate every result, and give you a parent dashboard for everything they tap.</p>
+      <div class="ctas fade-up delay-3">
+        <a href="#cta" class="btn btn-primary">Start free for parents</a>
+        <a href="#how" class="btn btn-secondary">How filtering works</a>
+      </div>
+    </div>
+    <div class="hero-visual fade-up delay-2">
+      <object data="assets/hero.svg" type="image/svg+xml" aria-label="A cozy walled garden of tiny things" style="width:100%;height:100%;display:block;pointer-events:none"></object>
+    </div>
+  </div>
+</section>
+
+<section class="composed composed-three-pillars" id="features">
+  <div class="wrap">
+    <div class="features-head">
+      <p class="eyebrow">Why parents trust it</p>
+      <h2><span class="num">01</span>Three promises we keep.</h2>
+      <p>Every search, every result, every tap — filtered for little eyes.</p>
+    </div>
+    <div class="features-grid">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 L 4 6 V 12 C 4 17 8 20 12 21 C 16 20 20 17 20 12 V 6 Z"/><path d="M9.5 12.5 L 11.5 14.5 L 15 10.5"/></svg></div>
+        <span class="label">PROMISE 01</span>
+        <h3>Nothing for grown-ups</h3>
+        <p>Adult content (18+), violence, and unsafe imagery are blocked at the search layer — not just hidden after the fact.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6"/><path d="M16 16 L 21 21"/><circle cx="11" cy="11" r="2.5" fill="currentColor"/></svg></div>
+        <span class="label">PROMISE 02</span>
+        <h3>Words they understand</h3>
+        <p>Results are reranked for picture-books, songs, animals, colors, shapes — the world a 2–5 year old actually asks about.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9 H 11 M 7 13 H 17 M 14 9 H 17"/><circle cx="6" cy="20.5" r="1" fill="currentColor"/></svg></div>
+        <span class="label">PROMISE 03</span>
+        <h3>Parent dashboard</h3>
+        <p>See every search your child made today. Pause, allow, or block any topic in one tap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="composed composed-list-grid">
+  <div class="wrap">
+    <div class="features-head">
+      <p class="eyebrow">What kids can search for</p>
+      <h2><span class="num">02</span>Big curiosity, small world.</h2>
+      <p>An index built for the questions a two-year-old actually asks: <em>“why dog?”</em>, <em>“moon song?”</em>, <em>“red?”</em>.</p>
+    </div>
+    <div class="grid-six">
+      <div class="topic"><span class="topic-mark">✦</span><h3>Animals</h3><p>Puppies, elephants, dinosaurs, butterflies.</p></div>
+      <div class="topic"><span class="topic-mark">✦</span><h3>Songs &amp; rhymes</h3><p>Lullabies, counting songs, ABCs.</p></div>
+      <div class="topic"><span class="topic-mark">✦</span><h3>Colors &amp; shapes</h3><p>Rainbows, stars, circles, squares.</p></div>
+      <div class="topic"><span class="topic-mark">✦</span><h3>Stories</h3><p>Picture books read aloud, gentle fairy tales.</p></div>
+      <div class="topic"><span class="topic-mark">✦</span><h3>Nature</h3><p>Rain, snow, oceans, gardens.</p></div>
+      <div class="topic"><span class="topic-mark">✦</span><h3>How things work</h3><p>Trucks, trains, the moon, the rain.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="composed composed-spec-table">
+  <div class="wrap">
+    <div class="features-head">
+      <p class="eyebrow">What we block</p>
+      <h2><span class="num">03</span>Adult content, by default.</h2>
+      <p>Filtering happens <em>before</em> any result reaches the screen. Nothing slips through and gets "hidden later".</p>
+    </div>
+    <table class="spec">
+      <tbody>
+        <tr><td>18+ / adult imagery</td><td><span class="pill pill-block">Blocked</span></td></tr>
+        <tr><td>Violence &amp; weapons</td><td><span class="pill pill-block">Blocked</span></td></tr>
+        <tr><td>Strong language</td><td><span class="pill pill-block">Blocked</span></td></tr>
+        <tr><td>Ads &amp; trackers</td><td><span class="pill pill-block">Blocked</span></td></tr>
+        <tr><td>Open comments / chat</td><td><span class="pill pill-block">Blocked</span></td></tr>
+        <tr><td>External links</td><td><span class="pill pill-allow">Parent-approved only</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="how" class="composed composed-narrative-quote deepdive">
+  <div class="wrap deepdive-grid">
+    <div>
+      <span class="kicker"><span class="dot"></span>HOW IT WORKS</span>
+      <h2 style="margin-top:20px">A walled garden, not a wild web.</h2>
+      <p>Your child types or taps or speaks a word. We search a hand-curated index of kid-safe sites — picture books, learning videos, songs, and gentle stories.</p>
+      <p>Anything outside that garden simply doesn’t exist for them. No accidental clicks. No surprise pop-ups. No grown-up rabbit holes.</p>
+      <ul>
+        <li>Hand-curated whitelist of trusted kids’ publishers and PBS-style sites.</li>
+        <li>Speech-to-search for kids who can’t spell yet.</li>
+        <li>Every external link reviewed by humans, not just algorithms.</li>
+      </ul>
+    </div>
+    <div class="deepdive-visual">
+      <object data="assets/garden.svg" type="image/svg+xml" aria-label="A walled garden seen from above" style="width:100%;height:100%;display:block;pointer-events:none"></object>
+    </div>
+  </div>
+</section>
+
+<section class="composed composed-stat-block">
+  <div class="wrap">
+    <div class="features-head">
+      <p class="eyebrow">By the numbers</p>
+      <h2><span class="num">04</span>Built for tiny hands.</h2>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-value">2–5</div><div class="stat-label">AGE RANGE</div></div>
+      <div class="stat"><div class="stat-value">0</div><div class="stat-label">ADS SHOWN, EVER</div></div>
+      <div class="stat"><div class="stat-value">100%</div><div class="stat-label">HUMAN-REVIEWED INDEX</div></div>
+      <div class="stat"><div class="stat-value">1-tap</div><div class="stat-label">PARENT BLOCKLIST</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="composed composed-manifesto">
+  <div class="wrap">
+    <div class="features-head">
+      <p class="eyebrow">Our promise to parents</p>
+      <h2 style="max-width: 22ch">The internet wasn’t built for toddlers. We are.</h2>
+    </div>
+    <p class="manifesto-body">A toddler asking the web “why moon?” shouldn’t be one accidental tap away from something they can’t un-see. The grown-up web — with its ads, its comment sections, its surprise videos — was never meant for a two-year-old’s thumb. So we built a different web: small, slow, hand-tended, and ours-and-yours-only. A garden. With a real fence. And a gate <em>you</em> hold the key to.</p>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <blockquote>“My 3-year-old asks our tablet ‘where does rain come from?’ and I never have to hover over the screen. That alone was worth it.” <em>— a parent we made this for.</em></blockquote>
+    <cite>Placeholder quote · swap in a real one before launch</cite>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Give them a web they can explore safely.</h2>
+      <p>Free for parents to try. Cancel anytime. Set up in under two minutes.</p>
+      <a href="#signup" class="btn">Start free for parents</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <div class="made">Made for @GREAT · 2026-05-11 · placeholder copy throughout</div>
+    <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="mailto:hello@tinyexplorers.example">Contact</a><a href="#cta">Start free</a></div>
+  </div>
+</footer>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border:1px solid rgba(43,58,103,.12);border-radius:999px;color:#8a90a1;font:11px/1 Nunito,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;z-index:9999"><img src="/favicon.svg" width="18" height="18" alt=""><span>genie</span></a>
+
+</body>
+</html>
